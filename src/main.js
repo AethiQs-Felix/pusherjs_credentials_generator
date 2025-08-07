@@ -1,37 +1,36 @@
 // main.js - Handles credential generation and UI actions
 
-function generateSecureRandomString(length, seed) {
+function generateSecureRandomString(length) {
   const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   let result = '';
-  let s = seed;
+  const values = new Uint8Array(length);
+  window.crypto.getRandomValues(values);
   for (let i = 0; i < length; i++) {
-    // Simple LCG for pseudo-randomness
-    s = (s * 9301 + 49297) % 233280;
-    result += charset[s % charset.length];
+    result += charset[values[i] % charset.length];
   }
   return result;
 }
 
-function getSecureRandomInt(min, max, seed) {
+function getSecureRandomInt(min, max) {
   const range = max - min + 1;
-  let s = (seed * 9301 + 49297) % 233280;
-  return min + (s % range);
+  const values = new Uint32Array(1);
+  window.crypto.getRandomValues(values);
+  return min + (values[0] % range);
 }
 
-function getRandomCluster(seed) {
+function getRandomCluster() {
   const clusters = ['mt1', 'us2', 'eu', 'ap1', 'ap2', 'sa1'];
-  const index = getSecureRandomInt(0, clusters.length - 1, seed);
+  const index = getSecureRandomInt(0, clusters.length - 1);
   return clusters[index];
 }
 
 function generateCredentials() {
   const now = new Date().toISOString();
-  const seed = Date.parse(now);
   const credentials = {
-    app_id: getSecureRandomInt(100000, 999999, seed).toString(),
-    key: `key-${now}-${generateSecureRandomString(16, seed)}`,
-    secret: `sec-${now}-${generateSecureRandomString(32, seed + 1)}`,
-    cluster: getRandomCluster(seed + 2),
+    app_id: getSecureRandomInt(100000, 999999).toString(),
+    key: `key-${now}-${generateSecureRandomString(16)}`,
+    secret: `sec-${now}-${generateSecureRandomString(32)}`,
+    cluster: getRandomCluster(),
     generated_at: now
   };
 
