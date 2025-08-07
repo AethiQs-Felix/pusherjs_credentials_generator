@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🔐 Pusher Credential Generator (Secure)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="mb-4">🔐 Secure Pusher Credential Generator</h1>
+    <p>This tool securely generates fake Pusher credentials using the Web Crypto API and includes timestamp info.</p>
+
+    <div class="mb-4">
+      <button class="btn btn-primary" onclick="generateCredentials()">🔁 Generate Credentials</button>
+      <button class="btn btn-outline-secondary" onclick="copyToClipboard()">📋 Copy</button>
+      <button class="btn btn-outline-success" onclick="downloadEnv()">⬇️ Download .env</button>
+      <button class="btn btn-outline-warning" onclick="copyEnvToClipboard()">📋 Copy as .env</button>
+      <button class="btn btn-outline-info" onclick="downloadJson()">⬇️ Download JSON</button>
+    </div>
+
+    <h5>Generated Credentials:</h5>
+    <pre id="credentialsOutput">Click the button to generate...</pre>
+  </div>
+
+  <script src="src/main.js"></script>
+</body>
+</html>
